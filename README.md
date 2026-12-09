@@ -1,64 +1,23 @@
-# \# Running This Code Locally
+### How to run this code locally
 
-# 
+**Prerequisites:** [Scala](https://www.scala-lang.org/download/) (includes `scala-cli`) and [Git](https://git-scm.com/)
 
-# Follow the steps below to run the project and its tests on your machine.
+1. Download and install Scala from the [official download page](https://www.scala-lang.org/download/).
 
-# 
+2. Clone the repository onto your machine:
 
-# \## Prerequisites
+   ```bash
+   git clone https://github.com/mcallaway23/ScalaTest.git
+   ```
 
-# 
+3. Navigate to the repository directory:
 
-# \- \[Scala](https://www.scala-lang.org/download/) (includes `scala-cli`)
+   ```bash
+   cd ScalaTest
+   ```
 
-# \- \[Git](https://git-scm.com/)
+4. Run the tests:
 
-# 
-
-# \## Setup
-
-# 
-
-# 1\. \*\*Download and install Scala\*\*
-
-# 
-
-# &#x20;  Get it from the \[official download page](https://www.scala-lang.org/download/) and follow the instructions for your operating system.
-
-# 
-
-# 2\. \*\*Clone the repository\*\*
-
-# 
-
-# &#x20;  ```bash
-
-# &#x20;  git clone https://github.com/mcallaway23/ScalaTest.git
-
-# &#x20;  ```
-
-# 
-
-# 3\. \*\*Navigate to the repository directory\*\*
-
-# 
-
-# &#x20;  ```bash
-
-# &#x20;  cd ScalaTest
-
-# &#x20;  ```
-
-# 
-
-# 4\. \*\*Run the tests\*\*
-
-# 
-
-# &#x20;  ```bash
-
-# &#x20;  scala-cli test .
-
-# &#x20;  ```
-
+   ```bash
+   scala-cli test .
+   ```

@@ -8,8 +8,7 @@ object Problem2 {
 
     // gets all combinable promotions and then filters by those that contain the selected promo code
     def combinablePromotions(promotionCode: String, allPromotions: Seq[Promotion]): Seq[PromotionCombo] = {
-        val promoCodeCombos = getAllCombinablePromotionsForPromoCodeList(allPromotions).filter(combo => combo.promotionCodes.contains(promotionCode))
-        promoCodeCombos
+        getAllCombinablePromotionsForPromoCodeList(allPromotions).filter(combo => combo.promotionCodes.contains(promotionCode))
     }   
 
     def getAllCombinablePromotionsForPromoCodeList(allPromotions: Seq[Promotion]): Seq[PromotionCombo] = {
@@ -25,17 +24,16 @@ object Problem2 {
             .toList
         
         // remove all combinations that are subsets of other valid combinations
-        val filteredCombinations: Seq[PromotionCombo] = combinations.filterNot(combo => 
+        combinations.filterNot(combo => 
             combinations.exists(otherSet => otherSet.size > combo.size && combo.diff(otherSet).isEmpty))
             .map(combo => PromotionCombo(combo))
-        filteredCombinations
     }
 
     // takes a particular combination and makes sure that this combination doesn't
     // include both a promotion code, and one of the codes the promotion code is not combinable with
     def dontCombine(combination: Seq[String], allPromotions: Seq[Promotion]): Boolean = {
-        allPromotions.exists(promotionCode => {
-            combination.contains(promotionCode.code) && promotionCode.notCombinableWith.exists(combination.contains)
+        allPromotions.exists(promotion => {
+            combination.contains(promotion.code) && promotion.notCombinableWith.exists(combination.contains)
         })
     }
 }

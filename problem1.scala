@@ -13,7 +13,7 @@ object Problem1 {
     // field here so making a list of all group prices including rate group
     val ratesByRateGroup: Seq[BestGroupPrice] = prices.flatMap {
       case CabinPrice(cabinCode: String, rateCode: String, price: BigDecimal) =>
-        ratesMap.get(rateCode.toString()).map { rateGroup => 
+        ratesMap.get(rateCode).map { rateGroup => 
           BestGroupPrice(cabinCode, rateCode, price, rateGroup) 
         }
     }
